@@ -51,6 +51,25 @@ async function run() {
 
         })
 
+        app.put('/movies/:id', async (req, res) => {
+            const id = req.params.id;
+            const filter = { _id: new ObjectId(id) };
+            const updateMovie = req.body;
+            const option = { upsert: true };
+            const movie = {
+                $set: {
+                    title: updateMovie.title,
+                    poster: updateMovie.poster,
+                    genres: updateMovie.genres,
+                    duration: updateMovie.duration,
+                    releaseYear: updateMovie.releaseYear,
+                    rating: updateMovie.rating,
+                    summary: updateMovie.summary
+                }
+            }
+            const result = await movieCollection.updateOne(filter, movie,option);
+            res.send(result);
+        })
 
         app.post('/movies', async (req, res) => {
             const movie = req.body;
