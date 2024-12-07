@@ -82,6 +82,13 @@ async function run() {
             const result = await favoriteCollection.insertOne(data);
             res.send(result);
         })
+        
+        app.get('/favorites/:email',async(req,res)=>{
+            const email = req.params.email;
+            const query = {email:email} ;
+            const result= await favoriteCollection.find(query).toArray();
+            res.send(result);
+        })
 
         app.delete('/movies/:id', async (req, res) => {
             const id = req.params.id;
