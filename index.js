@@ -26,7 +26,7 @@ async function run() {
         // Connect the client to the server	(optional starting in v4.7)
         await client.connect();
         const movieCollection = client.db('movieData').collection('movie');
-
+        const favoriteCollection = client.db('fovData').collection('data');
 
 
         app.get('/movies', async (req, res) => {
@@ -77,6 +77,11 @@ async function run() {
             res.send(result);
         })
 
+        app.post('/favorites',async(req,res)=>{
+            const data = req.body;
+            const result = await favoriteCollection.insertOne(data);
+            res.send(result);
+        })
 
         app.delete('/movies/:id', async (req, res) => {
             const id = req.params.id;
